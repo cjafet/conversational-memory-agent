@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: conversational-memory-agent
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: DB_PATH
+        value: /app/data/memory.db
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: GOOGLE_API_KEY
+        sync: false
+    disk:
+      name: memory-data
+      mountPath: /app/data
+      sizeGB: 1
